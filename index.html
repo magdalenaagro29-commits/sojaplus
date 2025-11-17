@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webinar – Formularz</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f3f4f7;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        background: white;
+        width: 650px;
+        margin: 40px;
+        padding: 40px 60px;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        font-size: 26px;
+        color: #333;
+        text-align: center;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 16px;
+        color: #777;
+        margin-bottom: 30px;
+    }
+
+    .logo {
+        display: block;
+        margin: 0 auto 20px auto;
+        width: 130px;
+    }
+
+    label {
+        display: block;
+        margin: 15px 0 5px;
+        font-weight: bold;
+    }
+
+    input[type="email"],
+    input[type="tel"] {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    .checkbox-group {
+        display: flex;
+        gap: 40px;
+        margin: 15px 0;
+    }
+
+    .checkbox-group label {
+        font-weight: normal;
+    }
+
+    button {
+        display: block;
+        margin: 40px auto 0;
+        padding: 14px 40px;
+        background: #f4b400;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #e2a300;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="logo.png" class="logo" alt="Logo">
+
+    <h1>Soja w praktyce – technologia, opłacalność, perspektywy – edycja 2025</h1>
+    <h2>WEBINAR ONLINE<br>3 grudnia 2025</h2>
+
+    <form id="webinarForm">
+
+        <label>E-mail *</label>
+        <input type="email" name="email" required>
+
+        <div class="checkbox-group">
+            <label><input type="checkbox" name="policy1" required> Zapoznałem/am się z polityką.</label>
+            <label><input type="checkbox" name="agree1" required> Wyrażam zgodę.</label>
+        </div>
+
+        <label>Numer telefonu *</label>
+        <input type="tel" name="phone" required>
+
+        <div class="checkbox-group">
+            <label><input type="checkbox" name="policy2" required> Zapoznałem/am się z polityką.</label>
+            <label><input type="checkbox" name="agree2" required> Wyrażam zgodę.</label>
+        </div>
+
+        <button type="submit">ZAPISZ</button>
+    </form>
+
+</div>
+
+<script>
+document.getElementById("webinarForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const url = "https://script.google.com/macros/s/AKfycbxqz7zv6Uri3Tm5iGla_FS4ohbVMF769qr52H1AoCy2Pq31OuIkIWjAikSPktenZs0O/exec";
+
+    const formData = new FormData(this);
+
+    fetch(url, {
+        method: "POST",
+        body: formData,
+    })
+    .then(() => {
+        window.location.href = "thankyou.html";
+    })
+    .catch(err => alert("Błąd: " + err));
+});
+</script>
+
+</body>
+</html>
